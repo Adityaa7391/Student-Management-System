@@ -1,0 +1,26 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: lightblue;
+}
+
+.container {
+    max-width: 1200px; /* Optional: Adjust based on your design */
+    margin: 0 auto;
+    padding: 20px;
+}

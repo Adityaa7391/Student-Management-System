@@ -1,0 +1,49 @@
+ <?php
+        // Check if a search query is provided
+        if(isset($_GET['query'])) {
+            // Get the search query
+            $searchQuery = $_GET['query'];
+
+            // Perform the search query (example: searching by student name)
+            $sql = "SELECT * FROM Student WHERE name LIKE '%$searchQuery%'";
+            $result = mysqli_query($con, $sql);
+
+            // Display search results
+            if(mysqli_num_rows($result) > 0) {
+                echo "<h2>Search Results:</h2>";
+                while($row = mysqli_fetch_assoc($result)) {
+                    echo "<p>Name: " . $row['name'] . ", Roll Number: " . $row['roll'] . "</p>";
+                    // Add more information as needed
+                }
+            } else {
+                echo "<p>No results found.</p>";
+            }
+        }
+        ?>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Search Student - Client area</title>
+    <link rel="stylesheet" href="style.css" />
+</style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <!-- Your navigation links -->
+        </ul>
+    </nav>
+
+    <div class="search-form">
+        <form action="search.php" method="get">
+            <label for="searchQuery">Search Student:</label>
+            <input type="text" id="searchQuery" name="query" placeholder="Enter name or roll number">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="container">
+   </div>
+</body>
+</html>
